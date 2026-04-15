@@ -233,9 +233,23 @@ export default function App() {
                 </Button>
                 
                 {error && (
-                  <p className="text-red-500 text-xs bg-red-50 px-4 py-2 rounded-lg border border-red-100 animate-shake">
-                    {error.includes('User cancelled') ? 'Pencarian dibatalkan.' : error}
-                  </p>
+                  <div className="space-y-3">
+                    <p className="text-red-500 text-xs bg-red-50 px-4 py-2 rounded-lg border border-red-100 animate-shake">
+                      {error.includes('User cancelled') ? 'Pencarian dibatalkan.' : error}
+                    </p>
+                    
+                    <div className="bg-blue-50 p-4 rounded-2xl text-left border border-blue-100 max-w-sm mx-auto">
+                      <p className="text-blue-700 text-xs font-bold mb-2 flex items-center gap-1">
+                        <Settings size={14} /> Tips Jika Jam Tidak Terdeteksi:
+                      </p>
+                      <ul className="text-[10px] text-blue-600 space-y-1 list-disc pl-3 font-medium">
+                        <li>Matikan Bluetooth di HP Anda sementara (agar jam tidak sibuk).</li>
+                        <li>Buka menu <strong>Settings &gt; Bluetooth</strong> di jam tangan, matikan lalu nyalakan lagi.</li>
+                        <li>Refresh halaman browser ini (tekan F5).</li>
+                        <li>Pastikan jam tangan berada sangat dekat dengan Laptop/PC.</li>
+                      </ul>
+                    </div>
+                  </div>
                 )}
                 
                 <p className="text-[10px] text-gray-400 max-w-xs leading-relaxed">

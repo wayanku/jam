@@ -72,8 +72,15 @@ export default function App() {
     
     try {
       const nav = navigator as any;
+      
+      // Check if Bluetooth is supported
       if (!nav.bluetooth) {
-        throw new Error("Browser Anda tidak mendukung Web Bluetooth.");
+        const isIframe = window.self !== window.top;
+        if (isIframe) {
+          throw new Error("Bluetooth diblokir di jendela pratinjau. Silakan buka aplikasi di TAB BARU (klik ikon di pojok kanan atas) untuk menghubungkan jam.");
+        } else {
+          throw new Error("Browser Anda tidak mendukung Web Bluetooth. Gunakan Chrome atau Edge versi terbaru.");
+        }
       }
 
       // Request Bluetooth Device

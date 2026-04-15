@@ -97,19 +97,22 @@ export default function App() {
       // Connect to GATT Server
       const server = await device.gatt?.connect();
       
-      // Try to get Heart Rate Service
-      const service = await server?.getPrimaryService('heart_rate');
-      const characteristic = await service?.getCharacteristic('heart_rate_measurement');
-      
-      // Start Notifications
-      await characteristic?.startNotifications();
-      characteristic?.addEventListener('characteristicvaluechanged', (event: any) => {
-        const value = event.target.value;
-        // Heart Rate Measurement layout: 
-        // Flags (8-bit), Heart Rate Value (8 or 16-bit)
-        const heartRate = value.getUint8(1);
-        setRealHeartRate(heartRate);
-      });
+      try {
+        // Try to get Heart Rate Service
+        const service = await server?.getPrimaryService('heart_rate');
+        const characteristic = await service?.getCharacteristic('heart_rate_measurement');
+        
+        // Start Notifications
+        await characteristic?.startNotifications();
+        characteristic?.addEventListener('characteristicvaluechanged', (event: any) => {
+          const value = event.target.value;
+          const heartRate = value.getUint8(1);
+          setRealHeartRate(heartRate);
+        });
+      } catch (serviceErr: any) {
+        console.warn("Heart Rate Service not found:", serviceErr);
+        setError("Jam terhubung, tapi data detak jantung terkunci. Aktifkan 'Broadcast Heart Rate' di aplikasi Huawei Health.");
+      }
 
       setIsConnected(true);
       

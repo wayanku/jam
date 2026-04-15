@@ -1,0 +1,6 @@
+{
+  "name": "Huawei Health Connect",
+  "description": "A health dashboard that syncs with Huawei Band 8 and provides AI-powered wellness insights.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
